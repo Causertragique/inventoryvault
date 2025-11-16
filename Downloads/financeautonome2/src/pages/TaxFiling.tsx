@@ -1,5 +1,5 @@
 import { useState } from "react";
-import MainLayout from "@/layouts/MainLayout";
+import MainLayout from "../layouts/MainLayout";
 import {
   Plus,
   FileText,
@@ -8,6 +8,8 @@ import {
   Calendar,
   Download,
 } from "lucide-react";
+import { useLanguage } from "../contexts/LanguageContext";
+import React from "react";
 
 const taxFilings = [
   {
@@ -92,6 +94,7 @@ const importantDates = [
 ];
 
 export default function TaxFiling() {
+  const { t } = useLanguage();
   const [showNewFilingModal, setShowNewFilingModal] = useState(false);
   const [selectedYear, setSelectedYear] = useState(2023);
 
@@ -104,9 +107,9 @@ export default function TaxFiling() {
       {/* Header */}
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-3xl font-bold text-foreground mb-2">Tax Filing</h1>
+          <h1 className="text-3xl font-bold text-foreground mb-2">{t("taxFiling.title")}</h1>
           <p className="text-muted-foreground">
-            Manage Canada and Quebec tax filings and deadlines.
+            {t("taxFiling.subtitle")}
           </p>
         </div>
         <button
@@ -114,13 +117,13 @@ export default function TaxFiling() {
           className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:opacity-90 transition-opacity font-medium"
         >
           <Plus className="w-5 h-5" />
-          <span>New Filing</span>
+          <span>{t("taxFiling.newFiling")}</span>
         </button>
       </div>
 
       {/* Year Filter */}
       <div className="mb-8 flex items-center gap-4">
-        <p className="text-sm font-medium text-foreground">Tax Year:</p>
+        <p className="text-sm font-medium text-foreground">{t("taxFiling.taxYear")}:</p>
         <div className="flex gap-2">
           {[2023, 2024].map((year) => (
             <button
@@ -141,21 +144,21 @@ export default function TaxFiling() {
       {/* Overview Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
         <div className="bg-card rounded-lg border border-border p-6 shadow-sm">
-          <p className="text-sm text-muted-foreground mb-2">Total Filings</p>
+          <p className="text-sm text-muted-foreground mb-2">{t("taxFiling.totalFilings")}</p>
           <p className="text-3xl font-bold text-foreground">
             {filteredFilings.length}
           </p>
         </div>
         <div className="bg-card rounded-lg border border-border p-6 shadow-sm">
-          <p className="text-sm text-muted-foreground mb-2">Completed</p>
+          <p className="text-sm text-muted-foreground mb-2">{t("taxFiling.completed")}</p>
           <p className="text-3xl font-bold text-success">{completedFilings.length}</p>
         </div>
         <div className="bg-card rounded-lg border border-border p-6 shadow-sm">
-          <p className="text-sm text-muted-foreground mb-2">Pending</p>
+          <p className="text-sm text-muted-foreground mb-2">{t("taxFiling.pending")}</p>
           <p className="text-3xl font-bold text-warning">{pendingFilings.length}</p>
         </div>
         <div className="bg-card rounded-lg border border-border p-6 shadow-sm">
-          <p className="text-sm text-muted-foreground mb-2">Total Tax Owing</p>
+          <p className="text-sm text-muted-foreground mb-2">{t("taxFiling.totalTaxOwing")}</p>
           <p className="text-3xl font-bold text-destructive">
             ${filteredFilings.reduce((sum, f) => sum + f.taxOwed, 0).toLocaleString()}
           </p>
@@ -164,7 +167,7 @@ export default function TaxFiling() {
 
       {/* Tax Filings */}
       <div className="mb-8">
-        <h2 className="text-xl font-bold text-foreground mb-4">Tax Filings</h2>
+        <h2 className="text-xl font-bold text-foreground mb-4">{t("taxFiling.taxFilings")}</h2>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {filteredFilings.map((filing) => (
             <div
@@ -192,7 +195,9 @@ export default function TaxFiling() {
                   ) : (
                     <AlertCircle className="w-4 h-4" />
                   )}
-                  <span className="capitalize">{filing.status}</span>
+                  <span className="capitalize">
+                    {filing.status === "completed" ? t("taxFiling.completed") : t("taxFiling.pending")}
+                  </span>
                 </div>
               </div>
 
@@ -200,7 +205,7 @@ export default function TaxFiling() {
               <div className="grid grid-cols-3 gap-3 py-4 border-t border-b border-border mb-4">
                 <div>
                   <p className="text-xs text-muted-foreground font-medium mb-1">
-                    Income
+                    {t("taxFiling.income")}
                   </p>
                   <p className="text-sm font-semibold text-foreground">
                     ${filing.income.toLocaleString()}
@@ -208,7 +213,7 @@ export default function TaxFiling() {
                 </div>
                 <div>
                   <p className="text-xs text-muted-foreground font-medium mb-1">
-                    Expenses
+                    {t("taxFiling.expenses")}
                   </p>
                   <p className="text-sm font-semibold text-foreground">
                     ${filing.expenses.toLocaleString()}
@@ -216,7 +221,7 @@ export default function TaxFiling() {
                 </div>
                 <div>
                   <p className="text-xs text-muted-foreground font-medium mb-1">
-                    Net Income
+                    {t("taxFiling.netIncome")}
                   </p>
                   <p className="text-sm font-semibold text-success">
                     ${filing.netIncome.toLocaleString()}
@@ -227,20 +232,20 @@ export default function TaxFiling() {
               {/* Deadlines & Tax Info */}
               <div className="space-y-2 mb-4">
                 <div className="flex items-center justify-between">
-                  <p className="text-sm text-muted-foreground">Deadline:</p>
+                  <p className="text-sm text-muted-foreground">{t("taxFiling.deadline")}:</p>
                   <p className="text-sm font-medium text-foreground">
                     {filing.deadline}
                   </p>
                 </div>
                 <div className="flex items-center justify-between">
-                  <p className="text-sm text-muted-foreground">Tax Owing:</p>
+                  <p className="text-sm text-muted-foreground">{t("taxFiling.taxOwing")}:</p>
                   <p className="text-sm font-bold text-destructive">
                     ${filing.taxOwed.toLocaleString()}
                   </p>
                 </div>
                 {filing.status === "completed" && (
                   <div className="flex items-center justify-between">
-                    <p className="text-sm text-muted-foreground">Filed:</p>
+                    <p className="text-sm text-muted-foreground">{t("taxFiling.filed")}:</p>
                     <p className="text-sm font-medium text-success">
                       {filing.filedDate}
                     </p>
@@ -252,7 +257,7 @@ export default function TaxFiling() {
               <div className="flex gap-2">
                 <button className="flex-1 flex items-center justify-center gap-2 px-3 py-2 bg-primary text-primary-foreground rounded-lg hover:opacity-90 transition-opacity font-medium text-sm">
                   <FileText className="w-4 h-4" />
-                  <span>View Details</span>
+                  <span>{t("taxFiling.viewDetails")}</span>
                 </button>
                 <button className="px-3 py-2 border border-border rounded-lg text-foreground hover:bg-secondary transition-colors">
                   <Download className="w-4 h-4" />
@@ -266,7 +271,7 @@ export default function TaxFiling() {
       {/* Important Dates */}
       <div className="bg-card rounded-lg border border-border p-6 shadow-sm">
         <h2 className="text-xl font-bold text-foreground mb-4">
-          Important Tax Dates
+          {t("taxFiling.importantDates")}
         </h2>
         <div className="space-y-3">
           {importantDates.map((item, idx) => (
@@ -287,8 +292,8 @@ export default function TaxFiling() {
                 }`}
               >
                 {item.type === "both"
-                  ? "Federal & Provincial"
-                  : "Federal Only"}
+                  ? t("taxFiling.federalProvincial")
+                  : t("taxFiling.federalOnly")}
               </span>
             </div>
           ))}
@@ -300,13 +305,13 @@ export default function TaxFiling() {
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
           <div className="bg-card rounded-lg border border-border p-8 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
             <h2 className="text-2xl font-bold text-foreground mb-6">
-              Create New Tax Filing
+              {t("taxFiling.createNewFiling")}
             </h2>
             <form className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="text-sm font-medium text-foreground block mb-2">
-                    Company
+                    {t("taxFiling.company")}
                   </label>
                   <select className="w-full px-3 py-2 border border-border rounded-lg bg-card text-foreground focus:outline-none focus:ring-2 focus:ring-primary">
                     <option>Tech Solutions Inc</option>
@@ -315,7 +320,7 @@ export default function TaxFiling() {
                 </div>
                 <div>
                   <label className="text-sm font-medium text-foreground block mb-2">
-                    Tax Year
+                    {t("taxFiling.taxYear")}
                   </label>
                   <select className="w-full px-3 py-2 border border-border rounded-lg bg-card text-foreground focus:outline-none focus:ring-2 focus:ring-primary">
                     <option>2024</option>
@@ -327,7 +332,7 @@ export default function TaxFiling() {
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="text-sm font-medium text-foreground block mb-2">
-                    Filing Type
+                    {t("taxFiling.filingType")}
                   </label>
                   <select className="w-full px-3 py-2 border border-border rounded-lg bg-card text-foreground focus:outline-none focus:ring-2 focus:ring-primary">
                     <option>Annual Return (Federal)</option>
@@ -337,7 +342,7 @@ export default function TaxFiling() {
                 </div>
                 <div>
                   <label className="text-sm font-medium text-foreground block mb-2">
-                    Jurisdiction
+                    {t("taxFiling.jurisdiction")}
                   </label>
                   <select className="w-full px-3 py-2 border border-border rounded-lg bg-card text-foreground focus:outline-none focus:ring-2 focus:ring-primary">
                     <option>Canada (Federal)</option>
@@ -348,7 +353,7 @@ export default function TaxFiling() {
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="text-sm font-medium text-foreground block mb-2">
-                    Total Income
+                    {t("taxFiling.totalIncome")}
                   </label>
                   <input
                     type="number"
@@ -358,7 +363,7 @@ export default function TaxFiling() {
                 </div>
                 <div>
                   <label className="text-sm font-medium text-foreground block mb-2">
-                    Total Expenses
+                    {t("taxFiling.totalExpenses")}
                   </label>
                   <input
                     type="number"
@@ -373,13 +378,13 @@ export default function TaxFiling() {
                   onClick={() => setShowNewFilingModal(false)}
                   className="flex-1 px-4 py-2 border border-border rounded-lg text-foreground hover:bg-secondary transition-colors font-medium"
                 >
-                  Cancel
+                  {t("companies.cancel")}
                 </button>
                 <button
                   type="submit"
                   className="flex-1 px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:opacity-90 transition-opacity font-medium"
                 >
-                  Create Filing
+                  {t("taxFiling.createFiling")}
                 </button>
               </div>
             </form>

@@ -1,6 +1,7 @@
 import { useState } from "react";
-import MainLayout from "@/layouts/MainLayout";
+import MainLayout from "../layouts/MainLayout";
 import { Plus, Edit2, Trash2, MoreVertical } from "lucide-react";
+import { useLanguage } from "../contexts/LanguageContext";
 
 const companies = [
   {
@@ -32,6 +33,7 @@ const companies = [
 ];
 
 export default function Companies() {
+  const { t } = useLanguage();
   const [showAddModal, setShowAddModal] = useState(false);
 
   return (
@@ -39,9 +41,9 @@ export default function Companies() {
       {/* Header */}
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-3xl font-bold text-foreground mb-2">Companies</h1>
+          <h1 className="text-3xl font-bold text-foreground mb-2">{t("companies.title")}</h1>
           <p className="text-muted-foreground">
-            Manage your business profiles and tax information.
+            {t("companies.subtitle")}
           </p>
         </div>
         <button
@@ -49,7 +51,7 @@ export default function Companies() {
           className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:opacity-90 transition-opacity font-medium"
         >
           <Plus className="w-5 h-5" />
-          <span>Add Company</span>
+          <span>{t("companies.addCompany")}</span>
         </button>
       </div>
 
@@ -79,7 +81,7 @@ export default function Companies() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <p className="text-xs text-muted-foreground font-medium">
-                    Business Number
+                    {t("companies.businessNumber")}
                   </p>
                   <p className="text-sm text-foreground font-mono">
                     {company.businessNumber}
@@ -87,7 +89,7 @@ export default function Companies() {
                 </div>
                 <div>
                   <p className="text-xs text-muted-foreground font-medium">
-                    NEQ
+                    {t("companies.neq")}
                   </p>
                   <p className="text-sm text-foreground font-mono">
                     {company.neq}
@@ -95,7 +97,7 @@ export default function Companies() {
                 </div>
                 <div>
                   <p className="text-xs text-muted-foreground font-medium">
-                    Tax Number
+                    {t("companies.taxNumber")}
                   </p>
                   <p className="text-sm text-foreground font-mono">
                     {company.taxNumber}
@@ -103,14 +105,14 @@ export default function Companies() {
                 </div>
                 <div>
                   <p className="text-xs text-muted-foreground font-medium">
-                    Owner
+                    {t("companies.owner")}
                   </p>
                   <p className="text-sm text-foreground">{company.owner}</p>
                 </div>
               </div>
               <div>
                 <p className="text-xs text-muted-foreground font-medium">
-                  Contact Email
+                  {t("companies.contactEmail")}
                 </p>
                 <p className="text-sm text-foreground">{company.email}</p>
               </div>
@@ -119,7 +121,7 @@ export default function Companies() {
             {/* Integrations */}
             <div className="mb-4">
               <p className="text-xs text-muted-foreground font-medium mb-2">
-                Integrations
+                {t("companies.integrations")}
               </p>
               <div className="flex items-center gap-2">
                 <div
@@ -129,7 +131,7 @@ export default function Companies() {
                       : "bg-muted text-muted-foreground"
                   }`}
                 >
-                  {company.stripe ? "✓ Stripe Connected" : "Stripe"}
+                  {company.stripe ? t("companies.stripeConnected") : t("companies.stripe")}
                 </div>
               </div>
             </div>
@@ -137,7 +139,7 @@ export default function Companies() {
             {/* Footer */}
             <div className="flex items-center justify-between">
               <span className="text-sm font-medium text-success">
-                YTD Revenue: {company.revenue}
+                {t("companies.ytdRevenue")}: {company.revenue}
               </span>
               <div className="flex items-center gap-2">
                 <button className="p-2 hover:bg-secondary rounded-lg transition-colors">
@@ -157,47 +159,47 @@ export default function Companies() {
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
           <div className="bg-card rounded-lg border border-border p-8 max-w-md w-full mx-4">
             <h2 className="text-2xl font-bold text-foreground mb-6">
-              Add New Company
+              {t("companies.addNewCompany")}
             </h2>
             <form className="space-y-4">
               <div>
                 <label className="text-sm font-medium text-foreground block mb-2">
-                  Company Name
+                  {t("companies.companyName")}
                 </label>
                 <input
                   type="text"
                   className="w-full px-3 py-2 border border-border rounded-lg bg-card text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
-                  placeholder="Enter company name"
+                  placeholder={t("companies.companyNamePlaceholder")}
                 />
               </div>
               <div>
                 <label className="text-sm font-medium text-foreground block mb-2">
-                  Legal Name
+                  {t("companies.legalName")}
                 </label>
                 <input
                   type="text"
                   className="w-full px-3 py-2 border border-border rounded-lg bg-card text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
-                  placeholder="Enter legal business name"
+                  placeholder={t("companies.legalNamePlaceholder")}
                 />
               </div>
               <div>
                 <label className="text-sm font-medium text-foreground block mb-2">
-                  Business Number (BN)
+                  {t("companies.businessNumber")} (BN)
                 </label>
                 <input
                   type="text"
                   className="w-full px-3 py-2 border border-border rounded-lg bg-card text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
-                  placeholder="123-456-789"
+                  placeholder={t("companies.businessNumberPlaceholder")}
                 />
               </div>
               <div>
                 <label className="text-sm font-medium text-foreground block mb-2">
-                  NEQ
+                  {t("companies.neq")}
                 </label>
                 <input
                   type="text"
                   className="w-full px-3 py-2 border border-border rounded-lg bg-card text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
-                  placeholder="1234 5678 90"
+                  placeholder={t("companies.neqPlaceholder")}
                 />
               </div>
               <div className="flex gap-3 pt-4">
@@ -206,13 +208,13 @@ export default function Companies() {
                   onClick={() => setShowAddModal(false)}
                   className="flex-1 px-4 py-2 border border-border rounded-lg text-foreground hover:bg-secondary transition-colors font-medium"
                 >
-                  Cancel
+                  {t("companies.cancel")}
                 </button>
                 <button
                   type="submit"
                   className="flex-1 px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:opacity-90 transition-opacity font-medium"
                 >
-                  Create Company
+                  {t("companies.createCompany")}
                 </button>
               </div>
             </form>
